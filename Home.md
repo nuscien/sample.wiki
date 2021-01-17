@@ -1,4 +1,4 @@
-This GitHub repository is a sample for [NuScien 5](https://github.com/nuscien/nuscien) framework. It targets .NET 5.0 and licensed by MIT. Sample uses Microsoft SQL Server as its database but the platform supports any one based on Entity Framework Core 5.0.
+This GitHub repository is a sample for [NuScien 5](https://github.com/nuscien/nuscien) framework. It targets .NET 5.0 and licensed by MIT. Sample uses Microsoft SQL Server as its database, but the framework supports any based on Entity Framework Core 5.0.
 
 ## Prepare
 
@@ -29,6 +29,8 @@ You can inherit `OnPremisesResourceEntityProvider<T>` class to implement the pro
 Then inherit `OnPremisesResourceAccessContext` class to organize all the entity providers in your business logic. The way is very simple: define them as properties with public getter and setter. They will be filled automatically when the instance is initialized.
 
 ## Web API
+
+Targets ASP.NET Core 5.0.
 
 In Web API controllers, you need implement `ResourceAccessController` class with attribute `[ApiController]` and attribute `[Route]` with `api` and `nuscien5` input values. This is used for passport and settings.
 
