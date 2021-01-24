@@ -1,8 +1,8 @@
-本仓库为 [NuScien](https://github.com/nuscien/nuscien) 平台示例，采用 .NET 5.0 编写，数据库为 Microsoft SQL Server。
+本仓库为 [NuScien](https://github.com/nuscien/nuscien) 平台示例，采用 .NET 5.0 编写，数据库为 Microsoft SQL Server，网络服务部分需要 ASP.NET 5.0 支持。
 
 # 教程
 
-在开始之前，请在 SSMS 内，先将本仓库 Sql\Initialization 文件夹内的 TablesCreation.sql 文件和 TestTablesCreation.sql 文件进行执行，以创建必要的数据库。
+在开始之前，请用 Microsoft SQL Server Management Studio 连接数据库并打开本仓库 `Sql\NuScien.ssmssln` 解决方案，然后执行 `TablesCreation.sql` 文件和 `TestTablesCreation.sql` 文件，以创建必要的数据库。
 
 ## 分层
 
@@ -30,7 +30,7 @@
 
 ## 网络服务端接口层
 
-需要在 Controllers 中实现 `ResourceAccessController` 类，并添加 `[ApiController]` 特性，以及路由地址值为 `api` 和 `nuscien5` 的 `[Route]` 特性。
+需要在 Controllers 中实现 `ResourceAccessController` 类，并添加 `[ApiController]` 特性，以及 `[Route("api")]` 和 `[Route("nuscien5")]` 特性。
 
 另外，对于 BLL 中实现的 `OnPremisesResourceEntityProvider` 类，可以通过继承 `OnPremisesResourceEntityController` 的方式，以期自动完成一些最基础的实现，并继续进行扩展。扩展时，`GetProviderAsync` 方法（需实现）可获得当前 Provider，随后只需简单调用其内对应方法即可。
 
@@ -40,4 +40,12 @@
 
 ## 项目划分
 
-建议将解决方案（此处以 `SampleProject` 名为例）划分为3个项目：`Core`，包含 Entity 和 HTTP SDK，可取名为 `SampleProject`；`Bll`，包含 BLL，可取名为 `SampleProject.Bll`；`Web`，包含 Web API，可取名为 `SampleProject.Web`。如果服务器端项目不打算复用，则可以将 BLL 亦放置于 `Web` 项目中。在本示例代码中，为了简洁方便，将 Entity、HTTP SDK 和 BLL 均并入 `Bll` 项目，包含 Customers 和 Goods 共2个简单示例；而 Web API 仍保留至 `Web` 项目中；另外，`Sql` 为必要的数据库准备 TSQL 代码目录。
+建议将解决方案（此处以 `SampleProject` 名为例）划分为3个项目：`Core`，包含 Entity 和 HTTP SDK，可取名为 `SampleProject`；`Bll`，包含 BLL，可取名为 `SampleProject.Bll`；`Web`，包含 Web API，可取名为 `SampleProject.Web`。如果服务器端项目不打算复用，则可以将 BLL 亦放置于 `Web` 项目中。
+
+在本示例代码中，为了简洁方便，将 Entity、HTTP SDK 和 BLL 均并入 `Bll` 项目，包含 Customers 和 Goods 共2个简单示例；而 Web API 仍保留至 `Web` 项目中；另外，`Sql` 为必要的数据库准备 TSQL 代码目录。
+
+## 项目导读
+
+以 Web 项目中的 `CustomerController` 为例。其继承了 `BaseResourceEntityController<CustomerEntityProvider, CustomerEntity>` 类，泛型里的第一个类需要是第二个 Entity 类的 Provider。继承后即意味着这个 Web API Controller 已内建包含根据 ID 获取指定 `CutomerEntity`、根据 Name 搜索 `CustomerEntity` 列表、保存指定 `CustomerEntity` 的基础能力，而这些能力则实际来自于 Bll 项目中的 `CustomerEntityProvider`，因此继承时需要实现 `GetProviderAsync()` 方法，但实现的方式则千篇一律都如示例那样，创建一个聚合的 `ResourceAccessContext` 实现的实例然后从中获得即可，可参考 Web 项目中的 `ControllerHelper` 中对应的实现。如果希望增加其它接口，那么对此 Controller 添加方法后，在其内先调用 `await GetProviderAsync()` 即可获得对应的 Entity Provider，随后即可调用调用方法，入参可从 Request 中获得，并最终把结果返回。
+
+而 `CustomerEntityProvider` 继承自 `OnPremisesResourceEntityProvider<CustomerEntity>` 类，已包含上述的基础增删改查能力。对于搜寻功能，此类需要重载实现 `MapQuery(QueryPredication<CustomerEntity>)` 方法，其用于扩展搜索时的字段比较能力。除此之外，还可以重载 `SaveAsync` 方法以加入权限控制，通过调用 `CoreResources` 属性即可访问账户相关能力；你还可以增加一些其它方法，通过调用 `Set.Where(ele => ...)` 方法来获取结果，或者调用 `base.SaveAsync` 方法来保存。
