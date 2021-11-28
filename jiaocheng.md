@@ -1,4 +1,4 @@
-本仓库为 [NuScien](https://github.com/nuscien/nuscien) 平台示例，采用 .NET 5.0 编写，数据库为 Microsoft SQL Server，网络服务部分需要 ASP.NET 5.0 支持。
+本仓库为 [NuScien 6](https://github.com/nuscien/nuscien) 平台示例，采用 .NET 6.0 编写，数据库为 Microsoft SQL Server，网络服务部分需要 ASP.NET 6.0 支持。
 
 # 教程
 
