@@ -1,4 +1,4 @@
-This GitHub repository is a sample for [NuScien 5](https://github.com/nuscien/nuscien) framework. It targets .NET 5.0 and licensed by MIT. Sample uses Microsoft SQL Server as its database, but the framework supports any based on Entity Framework Core 5.0.
+This GitHub repository is a sample for [NuScien 6](https://github.com/nuscien/nuscien) framework. It targets .NET 6.0 and licensed by MIT. Sample uses Microsoft SQL Server as its database, but the framework supports any based on Entity Framework Core 6.0.
 
 ## Prepare
 
